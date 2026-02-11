@@ -1,11 +1,12 @@
 package com.itk.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.itk.util.PanAttributeConverter;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
 
 @Entity
 @Table(name = "card")
@@ -18,10 +19,12 @@ public class Card {
     private Long id;
 
     @Column(name = "card_pan_enc", nullable = false)
-    private String pan; 
-    
+    @Convert(converter = PanAttributeConverter.class)
+    private String pan;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnoreProperties({"cards", "password"})
     private User user;
     
     @Column(name = "pan_hash", nullable = false, unique = true, length = 128)
