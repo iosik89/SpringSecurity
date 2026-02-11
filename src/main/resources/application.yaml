@@ -1,0 +1,26 @@
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+encryption:
+  key: "1234567890123456"
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:keystore.p12
+    key-store-password: "123456"
+    key-store-type: PKCS12
+    key-alias: my-ssl-key
+logging:
+  file:
+    name: logs/auth_audit.log
+  level:
+    root: INFO
+    com.itk: INFO
+
